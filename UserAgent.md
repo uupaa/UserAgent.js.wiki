@@ -1,11 +1,7 @@
 ## Namespace
 
-<p lang="en">UserAgent exists into the WebModule namespace.</p>
-<p lang="ja">UserAgent は WebModule 以下に存在します。</p>
-
-Other resources:
-
-- [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
+UserAgent exists into the WebModule namespace.  
+see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
 
 ## API
 
