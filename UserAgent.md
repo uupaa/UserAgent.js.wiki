@@ -1,0 +1,132 @@
+## Namespace
+
+<p lang="en">UserAgent exists into the WebModule namespace.</p>
+<p lang="ja">UserAgent は WebModule 以下に存在します。</p>
+
+Other resources:
+
+- [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
+
+## API
+
+- [new UserAgent](#new-useragent) - create a UserAgent instance.
+
+| properties                                                                    | value       |                   |
+|-------------------------------------------------------------------------------|-------------|-------------------|
+| <a name="OS">[`UserAgent.OS`](#os)                                            | "iOS"       | OS name           |
+| <a name="OS_VERSION">[`UserAgent.OS_VERSION`](#os_version)                    | "7.0.0"     | OS version        |
+| <a name="USER_AGENT">[`UserAgent.USER_AGENT`](#user_agent)                    | "Mozilla..." | UserAgent         |
+| <a name="BROWSER">[`UserAgent.BROWSER`](#browser)                             | "Safari"    | Browser name      |
+| <a name="BROWSER_ENGINE">[`UserAgent.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | Browser Engine    |
+| <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
+| <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
+| <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
+
+## new UserAgent
+
+`new UserAgent(**userAgent**:String = navigator.userAgent, **options**:Object = {})` は、**userAgent** を分析し,
+OS, OS_VERSION, USER_AGENT, BROWSER, BROWSER_ENGINE, BROWSER_VERSION, WEB_VIEW, AOSP の値を設定したインスタンスを返します。
+
+```js
+var ua = new UserAgent();
+
+console.log( ua.WEB_VIEW ); // false
+```
+
+## OS
+
+OS名です。
+
+"Android", "iOS", "Windows", "OS X", "Chrome OS", "Firefox OS" または "" になります。
+
+## OS_VERSION
+
+Android, iOS, Windows, OS X の OSバージョン番号です。返される文字列は "0.0.0" の SemVer 形式になります。
+
+"Chrome OS", "Firefox OS" のバージョン番号は常に "0.0.0" になります。
+
+```js
+var ua = new UserAgent();
+
+ua.OS_VERSION                // -> "4.4.2"
+parseFloat( ua.OS_VERSION )  // -> 4.4
+parseInt( ua.OS_VERSION )    // -> 4
+```
+
+## USER_AGENT
+
+判別に使用した userAgent を格納しています。
+
+```js
+var ua = new UserAgent();
+
+ua.USER_AGENT = "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
+```
+
+## BROWSER
+
+ブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+
+以下は、ブラウザ名とブラウザの対応表です。
+
+
+| spec.BROWSER  | Candidate                                     |
+|---------------|-----------------------------------------------|
+| "Chrome"      | Chrome, Chromium, Chromium WebView, S Browser |
+| "Firefox"     | Firefox                                       |
+| "AOSP"        | Android Browser, Kindle(silk) browser         |
+| "IE"          | Internet Explorer, Edge (Spartan)             |
+| "Safari"      | Safari, iOS Mobile Safari                     |
+| "WebKit"      | WebKit based browser                          |
+| "Chrome for iOS" | Chrome for iOS                             |
+
+AOSP Browser は、Android 4.4 未満に搭載されている WebView ベースの標準ブラウザ(AOSP Stock Browser)です。
+
+
+## BROWSER_ENGINE
+
+ブラウザエンジン名です。 "Blink", "Gecko", "Trident", "WebKit", "" の何れかになります。
+
+| ua.BROWSER       | ua.BROWSER_ENGINE   |
+|------------------|---------------------|
+| "Chrome"         | "Blink"             |
+| "Firefox"        | "Gecko"             |
+| "IE"             | "Trident"           |
+| "Edge"           | "Trident"           |
+| "AOSP"           | "WebKit"            |
+| "Safari"         | "WebKit"            |
+| "WebKit"         | "WebKit"            |
+| "Chrome for iOS" | "WebKit"            |
+| ""               | ""                  |
+
+## BROWSER_VERSION
+
+ブラウザのバージョン番号です。返される文字列は "0.0.0" の SemVer 形式になります。取得出来ない場合は "0.0.0" を返します。
+
+```js
+var ua = new UserAgent();
+
+ua.BROWSER_VERSION                // -> "30.0.0"
+parseFloat( ua.BROWSER_VERSION )  // -> 30.0
+parseInt( ua.BROWSER_VERSION )    // -> 30
+```
+
+## WEB_VIEW
+
+WebView でページを表示している場合に true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.WEB_VIEW // -> true
+```
+
+## AOSP
+
+Android 4.3 までのWebKitベースのブラウザ(AOSP Stock Browser, Android Browser) でページを表示している場合に true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.AOSP // -> true
+```
