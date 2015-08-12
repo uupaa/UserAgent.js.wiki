@@ -135,6 +135,13 @@ parseInt( ua.BROWSER_VERSION )    // -> 30
 
 WebView でページを表示している場合に true になります。
 
+| Type                 | OS |                    |
+|----------------------|----|--------------------|
+| WKWebView            | iOS 8以上       | Facebook, Twitter, Line 等を判別できます |
+| UIWebView            |                 | Facebook, Twitter, Line 等を判別できます |
+| Chromium WebView     | Android 4.4以上 | Facebook, Twitter, Line 等を判別できます |
+| AOSP WebView         | Android 4.3未満 | 判別できません。常に false を返します |
+
 ```js
 var ua = new UserAgent();
 
