@@ -1,3 +1,3 @@
-[Home](./Home)
+[Spec](./Home)
 
-- [API](./UserAgent)
+- [API Spec](./UserAgent)
