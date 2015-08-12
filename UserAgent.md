@@ -137,9 +137,9 @@ WebView でページを表示している場合に true になります。
 
 | Type                 | OS      | Facebook | Twitter | Line | その他 | 備考 |
 |----------------------|---------|----------|----------|------|-------|----|
-| WKWebView            | 8+     | ✅ | ✅ | ✅ | ✅ | 動作します |
-| UIWebView            |         | ✅ | ✅ | ✅ | ✅ | 動作します |
-| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | ✅ | 動作します |
+| WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 動作します |
+| UIWebView            |         | ✅ | ✅ | ✅ | 🉑 | 動作します |
+| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | 🉑 | 動作します |
 | AOSP<br>WebView      | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能<br />常にfalse |
 
 ```js
