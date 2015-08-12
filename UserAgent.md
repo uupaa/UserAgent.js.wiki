@@ -60,9 +60,9 @@ OS名です。
 
 ## OS_VERSION
 
-Android, iOS, Windows, OS X の OSバージョン番号です。返される文字列は "0.0.0" の SemVer 形式になります。
+"Android", "iOS", "Windows", "OS X" の OSバージョン番号です。その他の OS では "0.0.0" を返します。
+返される文字列は "0.0.0" の SemVer 形式になります。
 
-"Chrome OS", "Firefox OS" のバージョン番号は常に "0.0.0" になります。
 
 ```js
 var ua = new UserAgent();
@@ -84,23 +84,22 @@ ua.USER_AGENT = "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWeb
 
 ## BROWSER
 
-ブラウザ名です。"Chrome", "Firefox", "AOSP", "IE", "Safari", "WebKit", "Chrome for iOS" の何れかになります。
+ブラウザ名です。判別出来ない場合は "" になります。
 
-以下は、ブラウザ名とブラウザの対応表です。
+以下は、BROWSER とブラウザの対応表です。
 
 
-| spec.BROWSER  | Candidate                                     |
+| ua.BROWSER    | Candidate                                     |
 |---------------|-----------------------------------------------|
+| "Chrome for iOS" | Chrome for iOS                             |
+| "Edge"        | Microsoft Edge                                |
 | "Chrome"      | Chrome, Chromium, Chromium WebView, S Browser |
 | "Firefox"     | Firefox                                       |
 | "AOSP"        | Android Browser, Kindle(silk) browser         |
-| "IE"          | Internet Explorer, Edge (Spartan)             |
-| "Safari"      | Safari, iOS Mobile Safari                     |
+| "IE"          | Internet Explorer                             |
+| "Safari"      | Safari, Mobile Safari                         |
 | "WebKit"      | WebKit based browser                          |
-| "Chrome for iOS" | Chrome for iOS                             |
-
-AOSP Browser は、Android 4.4 未満に搭載されている WebView ベースの標準ブラウザ(AOSP Stock Browser)です。
-
+| ""            | Unknown                                       |
 
 ## BROWSER_ENGINE
 
@@ -142,7 +141,7 @@ ua.WEB_VIEW // -> true
 
 ## AOSP
 
-Android 4.3 までのWebKitベースのブラウザ(AOSP Stock Browser, Android Browser) でページを表示している場合に true になります。
+Android 4.4 未満に搭載されていた WebKit ベースのブラウザ(AOSP Stock Browser, Android Browser) でページを表示している場合に true になります。
 
 ```js
 var ua = new UserAgent();
