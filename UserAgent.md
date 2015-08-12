@@ -41,7 +41,7 @@ console.dir(result);
 
 ```
 {
-  "OS": "OS X",
+  "OS": "Mac",
   "OS_VERSION": "10.9.5",
   "BROWSER": "Chrome",
   "BROWSER_ENGINE": "Blink",
@@ -58,11 +58,11 @@ options には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean } を指定で
 
 OS名です。
 
-"Android", "iOS", "Windows", "OS X", "Chrome OS", "Firefox OS" または "" になります。
+"Android", "iOS", "Windows", "Mac", "Chrome OS", "Firefox OS" または "" になります。
 
 ## OS_VERSION
 
-"Android", "iOS", "Windows", "OS X" の OSバージョン番号です。その他の OS では "0.0.0" を返します。
+"Android", "iOS", "Windows", "Mac" の OSバージョン番号です。その他の OS では "0.0.0" を返します。
 返される文字列は "0.0.0" の SemVer 形式になります。
 
 
