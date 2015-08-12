@@ -1,5 +1,4 @@
-<p lang="en">UserAgent.js is detect the OS, Browser and WebView from UserAgent string.</p>
-<p lang="ja">UserAgent.js は UserAgent 文字列から、OS, Browser, WebView を判別します。</p>
+UserAgent.js is detect the OS, Browser and WebView from UserAgent string.
 
 ```js
 var ua = new UserAgent();
