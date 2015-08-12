@@ -52,6 +52,8 @@ console.dir(result);
 }
 ```
 
+options には { FULL_SCREEN:Boolean, FILE_SYSTEM:Boolean } を指定できます。options はユニットテスト用です。
+
 ## OS
 
 OS名です。
