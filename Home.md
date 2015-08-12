@@ -18,7 +18,7 @@ console.dir(result);
 
 ```
 {
-  "OS": "OS X",
+  "OS": "Mac",
   "OS_VERSION": "10.9.5",
   "BROWSER": "Chrome",
   "BROWSER_ENGINE": "Blink",
