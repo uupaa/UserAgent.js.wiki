@@ -136,7 +136,7 @@ ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) Appl
 
 ## DEVICE
 
-デバイス名です。
+Android と iOS のデバイス名です。それ以外のデバイス(Windows Phone や Firefox OS 端末)には対応していません。
 
 ```js
 var ua = new UserAgent();
