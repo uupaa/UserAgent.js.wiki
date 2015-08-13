@@ -11,10 +11,11 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 |-------------------------------------------------------------------------------|-------------|-------------------|
 | <a name="OS">[`UserAgent.OS`](#os)                                            | "iOS"       | OS name           |
 | <a name="OS_VERSION">[`UserAgent.OS_VERSION`](#os_version)                    | "7.0.0"     | OS version        |
-| <a name="USER_AGENT">[`UserAgent.USER_AGENT`](#user_agent)                    | "Mozilla..." | UserAgent         |
 | <a name="BROWSER">[`UserAgent.BROWSER`](#browser)                             | "Safari"    | Browser name      |
 | <a name="BROWSER_ENGINE">[`UserAgent.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | Browser Engine    |
 | <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
+| <a name="USER_AGENT">[`UserAgent.USER_AGENT`](#user_agent)                    | "Mozilla..." | UserAgent        |
+| <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
 
@@ -33,6 +34,7 @@ var result = {
     BROWSER_ENGINE:   ua.BROWSER_ENGINE,
     BROWSER_VERSION:  ua.BROWSER_VERSION,
     USER_AGENT:       ua.USER_AGENT,
+    DEVICE:           ua.DEVICE,
     WEB_VIEW:         ua.WEB_VIEW,
     AOSP:             ua.AOSP,
 };
@@ -47,12 +49,13 @@ console.dir(result);
   "BROWSER_ENGINE": "Blink",
   "BROWSER_VERSION": "44.0.2403",
   "USER_AGENT": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.107 Safari/537.36",
+  "DEVICE": "",
   "WEB_VIEW": false,
   "AOSP": false
 }
 ```
 
-options には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean } を指定できます。options はユニットテスト用です。
+options には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean, **DISPLAY_DPR**:Number, **DISPLAY_LONG**:Integer, **DISPLAY_SHORT**:Integer } を指定できます。options はユニットテスト用です。
 
 ## OS
 
@@ -72,16 +75,6 @@ var ua = new UserAgent();
 ua.OS_VERSION                // -> "4.4.2"
 parseFloat( ua.OS_VERSION )  // -> 4.4
 parseInt( ua.OS_VERSION )    // -> 4
-```
-
-## USER_AGENT
-
-判別に使用した userAgent を格納しています。
-
-```js
-var ua = new UserAgent();
-
-ua.USER_AGENT = "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
 ```
 
 ## BROWSER
@@ -130,6 +123,36 @@ ua.BROWSER_VERSION                // -> "30.0.0"
 parseFloat( ua.BROWSER_VERSION )  // -> 30.0
 parseInt( ua.BROWSER_VERSION )    // -> 30
 ```
+
+## USER_AGENT
+
+判別に使用した userAgent を格納しています。
+
+```js
+var ua = new UserAgent();
+
+ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
+```
+
+## DEVICE
+
+デバイス名です。
+
+```js
+var ua = new UserAgent();
+
+ua.DEVICE // -> "iPhone 5s"
+```
+
+### iOS デバイスの制限について
+
+iOS デバイスも可能な限り判別を行っていますが、一部判別できない端末が存在します。
+
+以下は制限になります。
+
+- iPhone 5c は "iPhone 5" になります
+- iPad 1 と iPad mini は "iPad 2" になります
+- iPad mini 3 と iPad Air は "iPad mini 2" になります
 
 ## WEB_VIEW
 
