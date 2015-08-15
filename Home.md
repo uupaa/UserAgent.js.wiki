@@ -10,6 +10,7 @@ var result = {
     BROWSER_ENGINE:   ua.BROWSER_ENGINE,
     BROWSER_VERSION:  ua.BROWSER_VERSION,
     USER_AGENT:       ua.USER_AGENT,
+    LANGUAGE:         ua.LANGUAGE,
     WEB_VIEW:         ua.WEB_VIEW,
     AOSP:             ua.AOSP,
 };
@@ -24,6 +25,7 @@ console.dir(result);
   "BROWSER_ENGINE": "Blink",
   "BROWSER_VERSION": "44.0.2403",
   "USER_AGENT": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.107 Safari/537.36",
+  "LANGUAGE": "ja"
   "WEB_VIEW": false,
   "AOSP": false
 }
