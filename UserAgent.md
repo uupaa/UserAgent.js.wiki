@@ -16,8 +16,8 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 | <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
 | <a name="USER_AGENT">[`UserAgent.USER_AGENT`](#user_agent)                    | "Mozilla..." | UserAgent        |
 | <a name="LANGUAGE">[`UserAgent.LANGUAGE`](#language)                          | "en"        | Content Language  |
-| <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
+| <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
 
 ## new UserAgent
@@ -36,8 +36,8 @@ var result = {
     BROWSER_VERSION:  ua.BROWSER_VERSION,
     USER_AGENT:       ua.USER_AGENT,
     LANGUAGE:         ua.LANGUAGE,
-    DEVICE:           ua.DEVICE,
     WEB_VIEW:         ua.WEB_VIEW,
+    DEVICE:           ua.DEVICE,
     AOSP:             ua.AOSP,
 };
 console.dir(result);
@@ -52,8 +52,8 @@ console.dir(result);
   "BROWSER_VERSION": "44.0.2403",
   "USER_AGENT": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.107 Safari/537.36",
   "LANGUAGE": "en",
-  "DEVICE": "",
   "WEB_VIEW": false,
+  "DEVICE": "",
   "AOSP": false
 }
 ```
@@ -147,6 +147,24 @@ navigator.language (language-cultureCode) から取り出した language (言語
 | "ja-JP"            | "ja"     |
 | "lang-cultureCode" | "lang"   |
 
+
+## WEB_VIEW
+
+WebView でページを表示している場合に true になります。
+
+| Type                 | OS      | Facebook | Twitter | Line | その他 | 備考 |
+|----------------------|---------|----------|----------|------|-------|----|
+| WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 動作します |
+| UIWebView            |         | ✅ | ✅ | ✅ | 🉑 | 動作します |
+| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | 🉑 | 動作します |
+| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能<br />常にfalse |
+
+```js
+var ua = new UserAgent();
+
+ua.WEB_VIEW // -> true
+```
+
 ## DEVICE
 
 Android と iOS のデバイス名です。それ以外のデバイス(Windows Phone や Firefox OS 端末)には対応していません。
@@ -166,23 +184,6 @@ iOS デバイスも可能な限り判別を行っていますが、一部判別�
 - iPhone 5c は "iPhone 5" になります
 - iPad 1 と iPad mini は "iPad 2" になります
 - iPad mini 3 と iPad Air は "iPad mini 2" になります
-
-## WEB_VIEW
-
-WebView でページを表示している場合に true になります。
-
-| Type                 | OS      | Facebook | Twitter | Line | その他 | 備考 |
-|----------------------|---------|----------|----------|------|-------|----|
-| WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| UIWebView            |         | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能<br />常にfalse |
-
-```js
-var ua = new UserAgent();
-
-ua.WEB_VIEW // -> true
-```
 
 ## AOSP
 
