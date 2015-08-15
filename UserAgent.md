@@ -15,6 +15,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 | <a name="BROWSER_ENGINE">[`UserAgent.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | Browser Engine    |
 | <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
 | <a name="USER_AGENT">[`UserAgent.USER_AGENT`](#user_agent)                    | "Mozilla..." | UserAgent        |
+| <a name="LANGUAGE">[`UserAgent.LANGUAGE`](#language)                          | "en"        | Content Language  |
 | <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
@@ -133,6 +134,16 @@ var ua = new UserAgent();
 
 ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
 ```
+
+## LANGUAGE
+
+navigator.language (language-cultureCode) から取り出した language (言語)です。
+
+| navigator.language | LANGUAGE |
+|--------------------|----------|
+| "en-US"            | "en"     |
+| "ja-JP"            | "ja"     |
+| "lang-cultureCode" | "lang"   |
 
 ## DEVICE
 
