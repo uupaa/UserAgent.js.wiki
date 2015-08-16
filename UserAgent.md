@@ -10,7 +10,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 | properties                                                                    | value       |                   |
 |-------------------------------------------------------------------------------|-------------|-------------------|
 | <a name="OS">[`UserAgent.OS`](#os)                                            | "iOS"       | OS name           |
-| <a name="OS_VERSION">[`UserAgent.OS_VERSION`](#os_version)                    | "7.0.0"     | OS version        |
+| <a name="OS_VERSION">[`UserAgent.OS_VERSION`](#os_version)                    | "8.4.0"     | OS version        |
 | <a name="BROWSER">[`UserAgent.BROWSER`](#browser)                             | "Safari"    | Browser name      |
 | <a name="BROWSER_ENGINE">[`UserAgent.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | Browser Engine    |
 | <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
