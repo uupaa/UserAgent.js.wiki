@@ -8,6 +8,11 @@
   - Line for iPhone
     - Mozilla/5.0 (iPhone; CPU iPhone OS 8_4 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Mobile/12H143 Safari Line/5.2.1
     - ![](https://gyazo.com/6e79d82699651dcc41046c1c1c348d53.png)
+  - Facebook for Android
+    - Mozilla/5.0 (Linux; Android 5.0.2; HTV31 Build/LRX22G; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/44.0.2403.90 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/40.0.0.24.199;]
+    - HTV31 Android 5.0.2
+    - NO PICTURE
+
 
 - Not WebView
   - Chrome for iOS
