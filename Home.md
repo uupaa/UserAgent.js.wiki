@@ -13,6 +13,8 @@ ua.DEVICE           // -> "iPhone 5s"
 ua.LANGUAGE         // -> "ja"
 ua.WEB_VIEW         // -> false
 ua.AOSP             // -> false
-
+// --- shorthand ---
+ua.iOS              // -> true
+ua.Android          // -> false
 ```
 
