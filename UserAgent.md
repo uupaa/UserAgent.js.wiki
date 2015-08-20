@@ -19,6 +19,9 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
 | <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
+| <hr>                                                                          | <hr>        | <hr>              |
+| <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
+| <a name="Android">[`UserAgent.Android`](#android)                             | false       | is Android        |
 
 ## new UserAgent
 
@@ -176,3 +179,26 @@ var ua = new UserAgent();
 
 ua.AOSP // -> true
 ```
+
+## iOS
+
+iOS で true になります。
+
+```js
+var iPhone6 = "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/6.0 Mobile/10A403 Safari/8536.25";
+var ua = new UserAgent(iPhone6);
+
+ua.iOS // -> true
+```
+
+## Android
+
+Android で true になります。
+
+```js
+var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+var ua = new UserAgent(Nexus5);
+
+ua.Android // -> true
+```
+
