@@ -40,6 +40,9 @@ ua.USER_AGENT       // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X)
 ua.LANGUAGE         // -> "ja"
 ua.WEB_VIEW         // -> false
 ua.AOSP             // -> false
+// --- shorthand ---
+ua.iOS              // -> true
+ua.Android          // -> false
 
 ```
 
