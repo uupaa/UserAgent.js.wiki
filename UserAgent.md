@@ -11,6 +11,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 |-------------------------------------------------------------------------------|-------------|-------------------|
 | <a name="OS">[`UserAgent.OS`](#os)                                            | "iOS"       | OS name           |
 | <a name="OS_VERSION">[`UserAgent.OS_VERSION`](#os_version)                    | "8.4.0"     | OS version        |
+| <a name="MOBILE">[`UserAgent.MOBILE`](#mobile)                                | true        | is Mobile(Android or iOS) |
 | <a name="BROWSER">[`UserAgent.BROWSER`](#browser)                             | "Safari"    | Browser name      |
 | <a name="BROWSER_ENGINE">[`UserAgent.BROWSER_ENGINE`](#browser_engine)        | "WebKit"    | Browser Engine    |
 | <a name="BROWSER_VERSION">[`UserAgent.BROWSER_VERSION`](#browser_version)     | "8.4.0"     | Browser Version   |
@@ -22,6 +23,8 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
 | <a name="Android">[`UserAgent.Android`](#android)                             | false       | is Android        |
+| <a name="ES5">[`UserAgent.ES5`](#es5)                                         | true        | ES5 ready         |
+| <a name="ES6">[`UserAgent.ES6`](#es6)                                         | false       | ES6 ready         |
 
 ## new UserAgent
 
@@ -67,6 +70,11 @@ ua.OS_VERSION                // -> "4.4.2"
 parseFloat( ua.OS_VERSION )  // -> 4.4
 parseInt( ua.OS_VERSION )    // -> 4
 ```
+
+## MOBILE
+
+Android, iOS, WindowsPhone で true になります。
+
 
 ## BROWSER
 
@@ -204,4 +212,63 @@ var ua = new UserAgent(Nexus5);
 
 ua.Android // -> true
 ```
+
+## ES5
+
+ES5 をサポートしている環境で true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.ES5 // -> true
+```
+
+## ES6
+
+ES6 をサポートしている環境で true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.ES6 // -> false
+```
+
+
+
+
+
+## UserAgent.prototype.get
+
+UserAgent.prototype.get(**prop**:String):Any は、IE8 などの ES3 未満の古いブラウザ用です。ES5 環境では使用しないでください。
+
+```js
+var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+var ua = new UserAgent(Nexus5);
+
+if (ua.ES5) {
+    ua.OS                   // -> "Android"
+    ua.OS_VERSION           // -> "4.4.0"
+} else {
+    ua.get("OS");           // -> "Android"
+    ua.get("OS_VERSION");   // -> "4.4.0"
+}
+```
+
+## UserAgent.prototype.set
+
+UserAgent.prototype.set(**prop**:String, **value**:Any):void は、IE8 などの ES3 未満の古いブラウザ用です。ES5 環境では使用しないでください。
+
+```js
+var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
+var ua = new UserAgent(Nexus5);
+
+if (ua.ES5) {
+    ua.LANGUAGE = "en";
+} else {
+    ua.set("LANGUAGE", "en"); // -> "4.4.0"
+}
+```
+
+
+
 
