@@ -5,6 +5,7 @@ var ua = new UserAgent();
 
 ua.OS               // -> "iOS"
 ua.OS_VERSION       // -> "8.1.0"
+ua.MOBILE           // -> true
 ua.BROWSER          // -> "Safari"
 ua.BROWSER_ENGINE   // -> "WebKit"
 ua.BROWSER_VERSION  // -> "8.0.0"
