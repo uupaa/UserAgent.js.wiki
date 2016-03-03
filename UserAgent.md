@@ -58,12 +58,12 @@ ua.Android          // -> false
 
 OS名です。
 
-`Android`, `iOS`, `Windows`, `Mac`, `Chrome OS`, `Firefox OS` または 空文字列("") になります。
+`"Android"`, `"iOS"`, `"Windows"`, `"Mac"`, `"Chrome OS"`, `"Firefox OS"` または `""` になります。
 
 ## OS_VERSION
 
-"Android", "iOS", "Windows", "Mac" の OSバージョン番号を SemVer format(`Major.Minor.Patch`)で返します。
-それ以外のOSや未知のOSの場合は `0.0.0` を返します。
+Android, iOS, Windows, Mac の OSバージョン番号を SemVer format(`Major.Minor.Patch`)で返します。
+それ以外のOSや未知のOSの場合は `"0.0.0"` を返します。
 
 
 ```js
@@ -81,7 +81,7 @@ Android, iOS, Windows Phone で true になります。
 
 ## BROWSER
 
-ブラウザ名です。判別出来ない場合は 空文字列("") になります。
+ブラウザ名です。判別出来ない場合は `"" になります。
 
 以下は、BROWSER とブラウザの対応表です。
 
@@ -100,7 +100,7 @@ Android, iOS, Windows Phone で true になります。
 
 ## BROWSER_ENGINE
 
-ブラウザエンジン名です。 `Blink`, `Gecko`, `Trident`, `WebKit`, 空文字列("") の何れかになります。
+ブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"WebKit"` または `""` の何れかになります。
 
 | ua.BROWSER       | ua.BROWSER_ENGINE   |
 |------------------|---------------------|
@@ -116,7 +116,7 @@ Android, iOS, Windows Phone で true になります。
 
 ## BROWSER_VERSION
 
-ブラウザのバージョン番号です。SemVer formatです。取得出来ない場合は `0.0.0` を返します。
+ブラウザのバージョン番号です。SemVer formatです。取得出来ない場合は `"0.0.0"` を返します。
 
 ```js
 var ua = new UserAgent();
@@ -281,8 +281,4 @@ if (ua.ES5) {
     ua.set("LANGUAGE", "en"); // -> "4.4.0"
 }
 ```
-
-
-
-
 
