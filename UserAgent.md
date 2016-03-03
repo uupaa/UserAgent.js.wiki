@@ -1,7 +1,10 @@
 ## Namespace
 
-UserAgent exists into the WebModule namespace.  
-see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
+UserAgent.js is located in global.WebModule.UserAgent.
+To invoke more easily, [it can also be placed in global.UserAgent](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
+
+> UserAgent.js の名前空間は global.WebModule.UserAgent です。
+> より手軽に呼び出せるように、[global.UserAgent に配置することも可能です](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)。
 
 ## API
 
