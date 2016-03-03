@@ -28,8 +28,13 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## new UserAgent
 
-new UserAgent(**userAgent**:String = navigator.userAgent, **options**:Object = {}) は、**userAgent** を分析し,
-OS ... AOSP の値を設定したインスタンスを返します。
+new UserAgent(**userAgent**:String = navigator.userAgent, **options**:Object = {}) はインスタンスを返します。
+
+- **userAgent** が与えられた場合はその値を解析し、各プロパティの値を設定します
+    - Browser, NW.js, Electron 環境で、**userAgent** が省略された場合は、navigator.userAgent の値を解析します
+
+- **options** には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean, **DISPLAY_DPR**:Number, **DISPLAY_LONG**:Integer, **DISPLAY_SHORT**:Integer } を指定できます
+    - **options** はユニットテスト用です。
 
 ```js
 var ua = new UserAgent();
@@ -49,18 +54,16 @@ ua.Android          // -> false
 
 ```
 
-options には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean, **DISPLAY_DPR**:Number, **DISPLAY_LONG**:Integer, **DISPLAY_SHORT**:Integer } を指定できます。options はユニットテスト用です。
-
 ## OS
 
 OS名です。
 
-"Android", "iOS", "Windows", "Mac", "Chrome OS", "Firefox OS" または "" になります。
+`Android`, `iOS`, `Windows`, `Mac`, `Chrome OS`, `Firefox OS` または 空文字列("") になります。
 
 ## OS_VERSION
 
-"Android", "iOS", "Windows", "Mac" の OSバージョン番号です。その他の OS では "0.0.0" を返します。
-返される文字列は "0.0.0" の SemVer 形式になります。
+"Android", "iOS", "Windows", "Mac" の OSバージョン番号を SemVer format(`Major.Minor.Patch`)で返します。
+それ以外のOSや未知のOSの場合は `0.0.0` を返します。
 
 
 ```js
@@ -73,12 +76,12 @@ parseInt( ua.OS_VERSION )    // -> 4
 
 ## MOBILE
 
-Android, iOS, WindowsPhone で true になります。
+Android, iOS, Windows Phone で true になります。
 
 
 ## BROWSER
 
-ブラウザ名です。判別出来ない場合は "" になります。
+ブラウザ名です。判別出来ない場合は 空文字列("") になります。
 
 以下は、BROWSER とブラウザの対応表です。
 
@@ -97,7 +100,7 @@ Android, iOS, WindowsPhone で true になります。
 
 ## BROWSER_ENGINE
 
-ブラウザエンジン名です。 "Blink", "Gecko", "Trident", "WebKit", "" の何れかになります。
+ブラウザエンジン名です。 `Blink`, `Gecko`, `Trident`, `WebKit`, 空文字列("") の何れかになります。
 
 | ua.BROWSER       | ua.BROWSER_ENGINE   |
 |------------------|---------------------|
@@ -113,7 +116,7 @@ Android, iOS, WindowsPhone で true になります。
 
 ## BROWSER_VERSION
 
-ブラウザのバージョン番号です。返される文字列は "0.0.0" の SemVer 形式になります。取得出来ない場合は "0.0.0" を返します。
+ブラウザのバージョン番号です。SemVer formatです。取得出来ない場合は `0.0.0` を返します。
 
 ```js
 var ua = new UserAgent();
@@ -135,7 +138,7 @@ ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) Appl
 
 ## LANGUAGE
 
-navigator.language (language-cultureCode) から取り出した language (言語)です。
+`navigator.language` (language-cultureCode) から取り出した language (言語)です。
 
 | navigator.language | LANGUAGE |
 |--------------------|----------|
@@ -177,9 +180,9 @@ iOS デバイスも可能な限り判別を行っていますが、一部判別�
 
 以下は制限になります。
 
-- iPhone 5c は "iPhone 5" になります
-- iPad 1 と iPad mini は "iPad 2" になります
-- iPad mini 3 と iPad Air は "iPad mini 2" になります
+- iPhone 5c は `"iPhone 5"` になります
+- iPad 1 と iPad mini は `"iPad 2"` になります
+- iPad mini 3 と iPad Air は `"iPad mini 2"` になります
 
 ## AOSP
 
@@ -216,6 +219,7 @@ ua.Android // -> true
 ## ES5
 
 ES5 をサポートしている環境で true になります。
+ES6 (またはそれ以上) をサポートしている環境でも true になります。
 
 ```js
 var ua = new UserAgent();
@@ -223,23 +227,31 @@ var ua = new UserAgent();
 ua.ES5 // -> true
 ```
 
+### 内部的な動作
+
+- Object.keys をサポートしている環境で true になります
+
 ## ES6
 
-ES6 をサポートしている環境で true になります。
+ES6 (ES2015) をサポートしている環境で true になります。こちらはまだ実験的な機能です。  
+
 
 ```js
 var ua = new UserAgent();
 
-ua.ES6 // -> false
+ua.ES6    // -> true
+ua.ES2015 // -> true (こちらも利用できます)
 ```
 
+### 内部的な動作
 
-
+- String.raw をサポートしている環境で true になります
 
 
 ## UserAgent.prototype.get
 
-UserAgent.prototype.get(**prop**:String):Any は、IE8 などの ES3 未満の古いブラウザ用です。ES5 環境では使用しないでください。
+UserAgent.prototype.get(**prop**:String):Any は、IE8 などの ES3 未満の古いブラウザ用です。  
+ES5 以上の環境ではこのメソッドは使用せず、プロパティを直接参照してください。
 
 ```js
 var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
@@ -256,7 +268,8 @@ if (ua.ES5) {
 
 ## UserAgent.prototype.set
 
-UserAgent.prototype.set(**prop**:String, **value**:Any):void は、IE8 などの ES3 未満の古いブラウザ用です。ES5 環境では使用しないでください。
+UserAgent.prototype.set(**prop**:String, **value**:Any):void は、IE8 などの ES3 未満の古いブラウザ用です。  
+ES5 以上の環境ではこのメソッドは使用せず、プロパティに直接代入してください。
 
 ```js
 var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36";
@@ -268,6 +281,7 @@ if (ua.ES5) {
     ua.set("LANGUAGE", "en"); // -> "4.4.0"
 }
 ```
+
 
 
 
