@@ -19,7 +19,9 @@ ua.iOS              // -> true
 ua.Android          // -> false
 ```
 
-UserAgent.js を使うと、通常では難しい iOS デバイスの特定が JavaScript レベルで可能になります。現在のところ以下の iOS デバイスを判別できます。
+## iOS Device detection
+
+UserAgent.js を使うと、通常では難しい iOS デバイスの特定が JavaScript レベルで可能になります。以下の iOS デバイスを判別できます。
 
 | iOS Device        | detect    |
 |-------------------|-----------|
