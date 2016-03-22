@@ -31,7 +31,7 @@ UserAgent.js を使うと、通常では難しい iOS デバイスの特定が J
 | iPhone 6 Plus     | :o:       |
 | iPhone 6          | :o:       |
 | iPhone 5s         | :o:       |
-| iPhone 5c         | iPhone 5c ではなく iPhone 5 として認識します |
+| iPhone 5c         | iPhone 5c ではなく iPhone 5 として検出します |
 | iPhone 5          | :o:       |
 | iPhone 4s         | :o:       |
 | iPhone 4          | :o:       |
@@ -44,22 +44,23 @@ UserAgent.js を使うと、通常では難しい iOS デバイスの特定が J
 | iPad 4            | :o:       |
 | iPad 3            | :o:       |
 | iPad 2            | :o:       |
-| iPad              | iPad ではなく iPad 2 として認識します |
+| iPad              | iPad ではなく iPad 2 として検出します |
 | iPad mini 4       | :o:       |
 | iPad mini 3       | :o:       |
 | iPad mini 2       | :o:       |
-| iPad mini         | iPad mini ではなく iPad 2 として認識します |
+| iPad mini         | iPad mini ではなく iPad 2 として検出します |
 | iPod touch 6      | :o:       |
 | iPod touch 5      | :o:       |
 | iPod touch 4      | :o:       |
 | iPod touch 3      | :o:       |
 
-拡大表示/互換表示を持っている端末では、それらのモード中は1サイズ下の端末として認識する場合があります。
+拡大表示/互換表示がONになっている端末では、1サイズ下の端末として検出される場合があります
 
 | iOS Device        | 拡大表示/互換表示中 |
 |-------------------|-----------|
-| iPhone 6s Plus    | iPhone 6s Plus ではなく iPhone 6s として認識します |
-| iPhone 6s         | iPhone 6s ではなく iPhone SE として認識します |
-| iPhone 6 Plus     | iPhone 6 Plus ではなく iPhone 6  として認識します |
-| iPhone 6          | iPhone 6  として認識します |
+| iPhone 6s Plus    | iPhone 6s として検出します |
+| iPhone 6s         | iPhone SE として検出します |
+| iPhone 6 Plus     | iPhone 6  として検出します |
+| iPhone 6          | iPhone 6  として検出します |
+
 
