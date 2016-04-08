@@ -6,6 +6,7 @@
 
 | Device        | OS                | Browser  | UserAgent             |
 |---------------|-------------------|----------|-----------------------|
+| iPhone SE      | iOS 9.3.0        | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_3   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13E233 Safari/601.1 |
 | iPhone 5      | iOS 9.2 beta      | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 9_2   like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13C5055d Safari/601.1 |
 | iPhone 5      | iOS 8.1.0         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_1   like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4      |
 | iPhone 5      | iOS 8.0.2         | Safari   | Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12A405 Safari/600.1.4      |
