@@ -23,11 +23,19 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
 | <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
+| <a name="ES5">[`UserAgent.ES5`](#es5)                                         | true        | ES5 ready         |
+| <a name="ES6">[`UserAgent.ES6`](#es6)                                         | false       | ES6/ES2015 ready  |
+| <a name="ES2015">[`UserAgent.ES2015`](#es6)                                   | false       | ES6/ES2015 ready  |
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
+| <a name="Mac">[`UserAgent.Mac`](#mac)                                         | false       | is Mac OS X       |
 | <a name="Android">[`UserAgent.Android`](#android)                             | false       | is Android        |
-| <a name="ES5">[`UserAgent.ES5`](#es5)                                         | true        | ES5 ready         |
-| <a name="ES6">[`UserAgent.ES6`](#es6)                                         | false       | ES6 ready         |
+| <a name="Windows">[`UserAgent.Windows`](#windows)                             | false       | is Windows        |
+| <hr>                                                                          | <hr>        | <hr>              |
+| <a name="iPod">[`UserAgent.iPod`](#ipod)                                      | false       | is iPod           |
+| <a name="iPad">[`UserAgent.iPad`](#ipad)                                      | false       | is iPad           |
+| <a name="iPhone">[`UserAgent.iPhone`](#iphone)                                | false       | is iPhone         |
+
 
 ## new UserAgent
 
@@ -51,17 +59,25 @@ ua.USER_AGENT       // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X)
 ua.LANGUAGE         // -> "ja"
 ua.WEB_VIEW         // -> false
 ua.AOSP             // -> false
-// --- shorthand ---
+ua.ES5              // -> true
+ua.ES6              // -> false
+ua.ES2015           // -> false
+// --- OS short-hand properties ---
 ua.iOS              // -> true
+ua.Mac              // -> false
 ua.Android          // -> false
-
+ua.Windows          // -> false
+// --- iOS devices short-hand properties ---
+ua.iPod             // -> false
+ua.iPad             // -> false
+ua.iPhone           // -> true
 ```
 
 ## OS
 
 OS名です。
 
-`"Android"`, `"iOS"`, `"Windows"`, `"Mac"`, `"Chrome OS"`, `"Firefox OS"` または `""` になります。
+`"iOS"`, `"Mac"`, `"Android"`, `"Windows"`, `"Chrome OS"`, `"Firefox OS"` または `""` になります。
 
 ## OS_VERSION
 
@@ -72,8 +88,13 @@ Android, iOS, Windows, Mac の OSバージョン番号を SemVer format(`Major.M
 ```js
 var ua = new UserAgent();
 
+// get Major.Minor.Patch version string
 ua.OS_VERSION                // -> "4.4.2"
+
+// get Major.Minor version number
 parseFloat( ua.OS_VERSION )  // -> 4.4
+
+// get Major version number
 parseInt( ua.OS_VERSION )    // -> 4
 ```
 
@@ -81,41 +102,49 @@ parseInt( ua.OS_VERSION )    // -> 4
 
 Android, iOS, Windows Phone で true になります。
 
+```js
+var ua = new UserAgent()
+
+ua.MOBILE // -> true
+```
+
 
 ## BROWSER
 
-ブラウザ名です。判別出来ない場合は `"" になります。
+ブラウザ名です。判別出来ない場合は空文字列 `""` になります。
 
-以下は、BROWSER とブラウザの対応表です。
+以下は `UserAgent#BROWSER` と実際のブラウザの対応状況です。
 
 
-| ua.BROWSER    | Candidate                                     |
-|---------------|-----------------------------------------------|
-| "Chrome for iOS" | Chrome for iOS                             |
-| "Edge"        | Microsoft Edge                                |
-| "Chrome"      | Chrome, Chromium, Chromium WebView, S Browser |
-| "Firefox"     | Firefox                                       |
-| "AOSP"        | Android Browser, Kindle(silk) browser         |
-| "IE"          | Internet Explorer                             |
-| "Safari"      | Safari, Mobile Safari                         |
-| "WebKit"      | WebKit based browser                          |
-| ""            | Unknown                                       |
+| `UserAgent.BROWSER` | Candidate                                     |
+|---------------------|-----------------------------------------------|
+| "Chrome for iOS"    | Chrome for iOS                             |
+| "Edge"              | Microsoft Edge                                |
+| "Chrome"            | Chrome, Chromium, Chromium WebView, S Browser, Silk browser(FireOS >= 5) |
+| "Firefox"           | Firefox                                       |
+| "AOSP"              | Android Browser, Silk browser(FireOS < 5)    |
+| "IE"                | Internet Explorer                             |
+| "Safari"            | Safari, Mobile Safari                         |
+| "WebKit"            | WebKit based browser                          |
+| ""                  | Unknown                                       |
 
 ## BROWSER_ENGINE
 
 ブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"WebKit"` または `""` の何れかになります。
 
-| ua.BROWSER       | ua.BROWSER_ENGINE   |
-|------------------|---------------------|
-| "Chrome"         | "Blink"             |
-| "Firefox"        | "Gecko"             |
-| "IE"             | "Trident"           |
-| "Edge"           | "Trident"           |
-| "AOSP"           | "WebKit"            |
-| "Safari"         | "WebKit"            |
-| "WebKit"         | "WebKit"            |
-| "Chrome for iOS" | "WebKit"            |
-| ""               | ""                  |
+以下は、`UserAgent#Browser` と `UserAgent#BROWSER_ENGINE` の対応状況です。
+
+| `UserAgent#BROWSER` | `UserAgent#BROWSER_ENGINE`   |
+|---------------------|---------------------|
+| "Chrome"            | "Blink"             |
+| "Firefox"           | "Gecko"             |
+| "IE"                | "Trident"           |
+| "Edge"              | "Trident"           |
+| "AOSP"              | "WebKit"            |
+| "Safari"            | "WebKit"            |
+| "WebKit"            | "WebKit"            |
+| "Chrome for iOS"    | "WebKit"            |
+| ""                  | ""                  |
 
 ## BROWSER_VERSION
 
@@ -134,7 +163,7 @@ parseInt( ua.BROWSER_VERSION )    // -> 30
 判別に使用した userAgent を格納しています。
 
 ```js
-var ua = new UserAgent();
+var ua = new UserAgent(navigator.userAgent);
 
 ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.111 Safari/537.36";
 ```
@@ -149,6 +178,12 @@ ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) Appl
 | "ja-JP"            | "ja"     |
 | "lang-cultureCode" | "lang"   |
 
+```js
+var ua = new UserAgent();
+
+ua.LANGUAGE // -> "en"
+```
+
 
 ## WEB_VIEW
 
@@ -156,10 +191,10 @@ WebView でページを表示している場合に true になります。
 
 | Type                 | OS      | Facebook | Twitter | Line | その他 | 備考 |
 |----------------------|---------|----------|----------|------|-------|----|
-| WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| UIWebView            |         | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | 🉑 | 動作します |
-| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能<br />常にfalse |
+| WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 判別可能です |
+| UIWebView            |         | ✅ | ✅ | ✅ | 🉑 | 判別可能です |
+| Chromium<br>WebView  | 4.4+    | ✅ | ✅ | ✅ | 🉑 | 判別可能です |
+| AOSP/WebKit<br>WebView | 4.3未満 | ❌ | ❌ | ❌ | ❌ | 判別不能です<br />常にfalseになります |
 
 ```js
 var ua = new UserAgent();
@@ -176,8 +211,6 @@ var ua = new UserAgent();
 
 ua.DEVICE // -> "iPhone 5s"
 ```
-
-### iOS デバイスの制限について
 
 iOS デバイスも可能な限り判別を行っていますが、一部判別できない端末が存在します。
 
@@ -208,6 +241,16 @@ var ua = new UserAgent(iPhone6);
 ua.iOS // -> true
 ```
 
+## Mac
+
+Mac OS X で true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.Mac // -> true
+```
+
 ## Android
 
 Android で true になります。
@@ -217,6 +260,16 @@ var Nexus5 = "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/BuildID) AppleWebKi
 var ua = new UserAgent(Nexus5);
 
 ua.Android // -> true
+```
+
+## Windows
+
+Windows で true になります。
+
+```js
+var ua = new UserAgent();
+
+ua.Windows // -> true
 ```
 
 ## ES5
@@ -230,9 +283,7 @@ var ua = new UserAgent();
 ua.ES5 // -> true
 ```
 
-### 内部的な動作
-
-- Object.keys をサポートしている環境で true になります
+- このプロパティは Object.keys をサポートしている環境で true を返します
 
 ## ES6
 
@@ -246,9 +297,25 @@ ua.ES6    // -> true
 ua.ES2015 // -> true (こちらも利用できます)
 ```
 
-### 内部的な動作
+- このプロパティは String.raw をサポートしている環境で true を返します
 
-- String.raw をサポートしている環境で true になります
+## iPod
+
+iPod で true を返します
+
+## iPad
+
+iPad で true を返します
+
+## iPhone
+
+iPhone で true を返します
+
+```js
+var ua = new UserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4");
+
+ua.iPhone // -> true
+```
 
 
 ## UserAgent.prototype.get
