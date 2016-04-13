@@ -13,6 +13,9 @@
     - [UserAgent#WEB_VIEW](UserAgent#web_view)
     - [UserAgent#DEVICE](UserAgent#device)
     - [UserAgent#AOSP](UserAgent#aosp)
+    - [UserAgent#ES5](UserAgent#es5)
+    - [UserAgent#ES6](UserAgent#es6)
+    - [UserAgent#ES2015](UserAgent#es2015)
     - short-hand properties
         - [UserAgent#iOS](UserAgent#ios)
         - [UserAgent#Mac](UserAgent#mac)
