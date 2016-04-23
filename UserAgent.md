@@ -26,6 +26,8 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 | <a name="ES5">[`UserAgent.ES5`](#es5)                                         | true        | ES5 ready         |
 | <a name="ES6">[`UserAgent.ES6`](#es6)                                         | false       | ES6/ES2015 ready  |
 | <a name="ES2015">[`UserAgent.ES2015`](#es6)                                   | false       | ES6/ES2015 ready  |
+| <a name="CARRIER">[`UserAgent.CARRIER`](#carrier)                             | ""          | Telecom carrier   |
+| <a name="FEATURE_PHONE">[`UserAgent.FEATURE_PHONE`](#feature_phone)           | false       | is Feature Phone  |
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
 | <a name="Mac">[`UserAgent.Mac`](#mac)                                         | false       | is Mac OS X       |
