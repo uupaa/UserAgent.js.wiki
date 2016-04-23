@@ -15,6 +15,8 @@ ua.AOSP             // -> false
 ua.ES5              // -> true
 ua.ES6              // -> false
 ua.ES2015           // -> false
+ua.CARRIER          // -> ""
+ua.FEATURE_PHONE    // -> false
 // --- OS short-hand properties ---
 ua.iOS              // -> true
 ua.Mac              // -> false
