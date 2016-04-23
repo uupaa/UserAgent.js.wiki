@@ -81,11 +81,14 @@ OS名です。
 
 `"iOS"`, `"Mac"`, `"Android"`, `"Windows"`, `"Chrome OS"`, `"Firefox OS"` または `""` になります。
 
+Feature Phone では常に "" を返します。
+
 ## OS_VERSION
 
 Android, iOS, Windows, Mac の OSバージョン番号を SemVer format(`Major.Minor.Patch`)で返します。
 それ以外のOSや未知のOSの場合は `"0.0.0"` を返します。
 
+Feature Phone では常に "" を返します。
 
 ```js
 var ua = new UserAgent();
@@ -102,7 +105,7 @@ parseInt( ua.OS_VERSION )    // -> 4
 
 ## MOBILE
 
-Android, iOS, Windows Phone で true になります。
+Android, iOS, Windows Phone, Feature Phone  で true になります。
 
 ```js
 var ua = new UserAgent()
@@ -114,6 +117,8 @@ ua.MOBILE // -> true
 ## BROWSER
 
 ブラウザ名です。判別出来ない場合は空文字列 `""` になります。
+
+Feature Phone では常に "" を返します。
 
 以下は `UserAgent#BROWSER` と実際のブラウザの対応状況です。
 
@@ -134,6 +139,8 @@ ua.MOBILE // -> true
 
 ブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"WebKit"` または `""` の何れかになります。
 
+Feature Phone では常に "" を返します。
+
 以下は、`UserAgent#Browser` と `UserAgent#BROWSER_ENGINE` の対応状況です。
 
 | `UserAgent#BROWSER` | `UserAgent#BROWSER_ENGINE`   |
@@ -151,6 +158,8 @@ ua.MOBILE // -> true
 ## BROWSER_VERSION
 
 ブラウザのバージョン番号です。SemVer formatです。取得出来ない場合は `"0.0.0"` を返します。
+
+Feature Phone では常に `"0.0.0"` を返します。
 
 ```js
 var ua = new UserAgent();
@@ -191,6 +200,8 @@ ua.LANGUAGE // -> "en"
 
 WebView でページを表示している場合に true になります。
 
+Feature Phone では常に false を返します。
+
 | Type                 | OS      | Facebook | Twitter | Line | その他 | 備考 |
 |----------------------|---------|----------|----------|------|-------|----|
 | WKWebView            | 8+     | ✅ | ✅ | ✅ | 🉑 | 判別可能です |
@@ -206,7 +217,7 @@ ua.WEB_VIEW // -> true
 
 ## DEVICE
 
-Android と iOS のデバイス名です。それ以外のデバイス(Windows Phone や Firefox OS 端末)には対応していません。
+Android, iOS, Feature Phone のデバイス名です。それ以外のデバイス(Windows Phone や Firefox OS 端末)には対応していません。
 
 ```js
 var ua = new UserAgent();
@@ -300,6 +311,24 @@ ua.ES2015 // -> true (こちらも利用できます)
 ```
 
 - このプロパティは String.raw をサポートしている環境で true を返します
+
+## CARRIER
+
+通信キャリア名を返します。返す文字列は、"DOCOMO", "KDDI", "SOFTBANK" または "" です。
+
+このプロパティは Feature Phone用です。 Smart Phone では機能しません。
+
+```js
+var ua = new UserAgent("DoCoMo/2.0 P07A3(c500;TB;W24H15)");
+
+ua.CARRIER        // -> "DOCOMO"
+ua.FEATURE_PHONE  // -> true
+ua.DEVICE         // -> "P07A3"
+```
+
+## FEATURE_PHONE
+
+Feature Phone で true を返します。
 
 ## iPod
 
