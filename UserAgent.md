@@ -182,13 +182,12 @@ ua.USER_AGENT // -> "Mozilla/5.0 (Linux; Android 4.3; Nexus 7 Build/JWR66N) Appl
 
 ## LANGUAGE
 
-`navigator.language` (language-cultureCode) から取り出した language (言語)です。
+`navigator.language` (*"language-cultureCode"* フォーマットの文字列) から language 部分を取り出した物になります。
 
 | navigator.language | LANGUAGE |
 |--------------------|----------|
 | "en-US"            | "en"     |
 | "ja-JP"            | "ja"     |
-| "lang-cultureCode" | "lang"   |
 
 ```js
 var ua = new UserAgent();
