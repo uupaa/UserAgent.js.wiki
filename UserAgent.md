@@ -125,15 +125,16 @@ Feature Phone では常に "" を返します。
 
 | `UserAgent.BROWSER` | Candidate                                     |
 |---------------------|-----------------------------------------------|
-| "Chrome"            | Chromium based browser, Chromium based WebView browser, Chrome, Samsung Browser, Kindle Silk browser(FireOS >= 5) |
+| "Chrome"            | Chromium based browser (PC Chrome, Chrome for Android)<br>Chromium based WebView browser (Samsung Browser, Kindle Silk browser(FireOS >= 5)) |
 | "Firefox"           | Firefox                                       |
 | "Edge"              | Microsoft Edge                                |
 | "IE"                | Internet Explorer (IE6 - IE11)                |
-| "AOSP"              | Android Browser, Kindle Silk browser(FireOS < 5) |
-| "Safari"            | Safari, Mobile Safari                         |
-| "WebKit"            | WebKit based browser                          |
+| "Safari"            | WebKit based browser (Mac Safari<br>Mobile Safari) |
+| "AOSP"              | WebKit based legacy browser (Android 2.3 - 4.3 AOSP browser, Kindle Silk browser(FireOS < 5)) |
+| "WebKit"            | WebKit based browser (exclude Safari and AOSP)   |
 | "Chrome for iOS"    | Chrome for iOS (UIWebKit/WKWebKit based browser) |
-| ""                  | Unknown                                       |
+| ""                  | Unknown browser                               |
+
 
 ## BROWSER_ENGINE
 
@@ -382,4 +383,3 @@ if (ua.ES5) {
     ua.set("LANGUAGE", "en"); // -> "4.4.0"
 }
 ```
-
