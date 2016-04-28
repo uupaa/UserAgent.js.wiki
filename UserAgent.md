@@ -125,20 +125,20 @@ Feature Phone では常に "" を返します。
 
 | `UserAgent.BROWSER` | Candidate                                     |
 |---------------------|-----------------------------------------------|
-| "Chrome"            | Chromium based browser (PC Chrome, Chrome for Android)<br>Chromium based WebView browser (Samsung Browser, Kindle Silk browser(FireOS >= 5)) |
-| "Firefox"           | Firefox                                       |
-| "Edge"              | Microsoft Edge                                |
-| "IE"                | Internet Explorer (IE6 - IE11)                |
-| "Safari"            | WebKit based browser (Mac Safari<br>Mobile Safari) |
-| "AOSP"              | WebKit based legacy browser (Android 2.3 - 4.3 AOSP browser, Kindle Silk browser(FireOS < 5)) |
-| "WebKit"            | WebKit based browser (exclude Safari and AOSP)   |
-| "Chrome for iOS"    | Chrome for iOS (UIWebKit/WKWebKit based browser) |
+| "Chrome"            | **Chromium based browser or WebView**<br>- Chrome<br>- Chrome for Android<br>- Samsung Browser <br>- Kindle Silk browser (FireOS >= 5) |
+| "Firefox"           | **Gecko based browser**<br>- Firefox          |
+| "Edge"              | **EdgeHTML based browser**<br>- Microsoft Edge                                |
+| "IE"                | **Trident based browser**<br>- Internet Explorer (IE6 - IE11)                |
+| "Safari"            | **WebKit based browser**<br>- Mac Safari<br>- Mobile Safari |
+| "AOSP"              | **WebKit based legacy browser**<br>- AOSP browser (Android 2.x - 4.3)<br>- Kindle Silk browser (FireOS < 5) |
+| "WebKit"            | **WebKit based browser (exclude Safari and AOSP)** |
+| "Chrome for iOS"    | **UIWebKit / WKWebKit based browser**<br>- Chrome for iOS |
 | ""                  | Unknown browser                               |
 
 
 ## BROWSER_ENGINE
 
-ブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"WebKit"` または `""` の何れかになります。
+ブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"EdgeHTML"`, `"WebKit"` または `""` の何れかになります。
 
 Feature Phone では常に "" を返します。
 
@@ -149,7 +149,7 @@ Feature Phone では常に "" を返します。
 | "Chrome"            | "Blink"             |
 | "Firefox"           | "Gecko"             |
 | "IE"                | "Trident"           |
-| "Edge"              | "Trident"           |
+| "Edge"              | "EdgeHTML" (UserAgent.js version >= 0.1.0)<br>"Trident" (UserAgent.js version < 0.1.0) |
 | "AOSP"              | "WebKit"            |
 | "Safari"            | "WebKit"            |
 | "WebKit"            | "WebKit"            |
