@@ -125,12 +125,12 @@ Feature Phone では常に "" を返します。
 
 | `UserAgent.BROWSER` | Candidate                                     |
 |---------------------|-----------------------------------------------|
-| "Chrome for iOS"    | Chrome for iOS                             |
+| "Chrome for iOS"    | Chrome for iOS (UIWebKit/WKWebKit based browser) |
 | "Edge"              | Microsoft Edge                                |
-| "Chrome"            | Chrome, Chromium, Chromium WebView, S Browser, Silk browser(FireOS >= 5) |
+| "Chrome"            | Chromium based browser, Chromium based WebView browser, <br> Chrome, Samsung Browser, Kindle Silk browser(FireOS >= 5) |
 | "Firefox"           | Firefox                                       |
-| "AOSP"              | Android Browser, Silk browser(FireOS < 5)    |
-| "IE"                | Internet Explorer                             |
+| "AOSP"              | Android Browser, Kindle Silk browser(FireOS < 5) |
+| "IE"                | Internet Explorer (IE6 - IE11)                |
 | "Safari"            | Safari, Mobile Safari                         |
 | "WebKit"            | WebKit based browser                          |
 | ""                  | Unknown                                       |
