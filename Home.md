@@ -5,13 +5,18 @@ var ua = new UserAgent();
 
 ua.OS               // -> "iOS"
 ua.OS_VERSION       // -> "8.1.0"
+ua.PC               // -> false
+ua.MOBILE           // -> true
 ua.BROWSER          // -> "Safari"
 ua.BROWSER_ENGINE   // -> "WebKit"
 ua.BROWSER_VERSION  // -> "8.0.0"
 ua.USER_AGENT       // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
 ua.LANGUAGE         // -> "ja"
 ua.WEB_VIEW         // -> false
+ua.DEVICE           // -> "iPhone 5"
 ua.AOSP             // -> false
+ua.CARRIER          // -> ""
+ua.FEATURE_PHONE    // -> false
 ua.ES5              // -> true
 ua.ES6              // -> false
 ua.ES2015           // -> false
@@ -22,6 +27,12 @@ ua.iOS              // -> true
 ua.Mac              // -> false
 ua.Android          // -> false
 ua.Windows          // -> false
+// --- Base browser ---
+ua.IE               // -> false
+ua.Edge             // -> false
+ua.WebKit           // -> true
+ua.Firefox          // -> false
+ua.Chromium         // -> false
 // --- iOS devices short-hand properties ---
 ua.iPod             // -> false
 ua.iPad             // -> false
