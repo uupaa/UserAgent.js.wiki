@@ -46,6 +46,8 @@ UserAgent.js を使うと、通常では難しい iOS デバイスの特定が J
 
 | iOS Device        | detect    |
 |-------------------|-----------|
+| iPhone 7 Plus     | :o:       |
+| iPhone 7          | :o:       |
 | iPhone SE         | :o:       |
 | iPhone 6s Plus    | :o:       |
 | iPhone 6s         | :o:       |
