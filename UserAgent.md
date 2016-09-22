@@ -22,6 +22,7 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 | <a name="LANGUAGE">[`UserAgent.LANGUAGE`](#language)                          | "en"        | Content Language  |
 | <a name="WEB_VIEW">[`UserAgent.WEB_VIEW`](#web_view)                          | false       | is WebView        |
 | <a name="DEVICE">[`UserAgent.DEVICE`](#device)                                | "iPhone 5"  | Device name       |
+| <a name="TOUCH_3D">[`UserAgent.TOUCH_3D`](#device)                            | false       | 3D Touch function |
 | <a name="AOSP">[`UserAgent.AOSP`](#aosp)                                      | false       | is AOSP Stock Browser |
 | <a name="ES5">[`UserAgent.ES5`](#es5)                                         | true        | ES5 ready         |
 | <a name="ES6">[`UserAgent.ES6`](#es6)                                         | false       | ES6/ES2015 ready  |
@@ -232,6 +233,27 @@ iOS デバイスも可能な限り判別を行っていますが、一部判別�
 - iPhone 5c は `"iPhone 5"` になります
 - iPad 1 と iPad mini は `"iPad 2"` になります
 - iPad mini 3 と iPad Air は `"iPad mini 2"` になります
+
+## TOUCH_3D
+
+3D Touch が利用可能なデバイスで true になります。
+
+以下のデバイスで true になります。
+
+- iPhone
+    - iPhone 6s
+    - iPhone 6s Plus
+    - iPhone 7
+    - iPhone 7 Plus
+- iPad
+    - iPad Pro (iOS 10 + Apple pencil)
+    - iPad Pro 9.7inch (iOS 10 + Apple pencil)
+
+```js
+var ua = new UserAgent();
+
+ua.TOUCH_3D // -> true or false
+```
 
 ## AOSP
 
