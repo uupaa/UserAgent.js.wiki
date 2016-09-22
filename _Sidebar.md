@@ -12,6 +12,7 @@
         - [LANGUAGE](UserAgent#language)
         - [WEB_VIEW](UserAgent#web_view)
         - [DEVICE](UserAgent#device)
+        - [TOUCH_3D](UserAgent#touch_3d)
         - [AOSP](UserAgent#aosp)
         - [ES5](UserAgent#es5)
         - [ES6](UserAgent#es6)
