@@ -336,9 +336,9 @@ ua.Windows // -> true
 
 該当するブラウザで true になります。デフォルトは false です。
 
-以下は `UserAgent#BROWSER` と `UserAgent#IE`, `UserAgent#Edge`, `UserAgent#WebKit`, `UserAgent#Firefox`, `UserAgent#Chromium` の対応状況です。 `UserAgent#Chrome` は `UserAgent#Chromium` の alias です。
+以下は `UserAgent#BROWSER` と `UserAgent#IE`, `#Edge`, `#WebKit`, `#Firefox`, `#Chromium` の対応状況です。 `#Chrome` は `#Chromium` の alias です。
 
-| `BROWSER`           | `IE`   | `Edge` | `WebKit` | `Firefox` | `Chromium` |
+| `#BROWSER`          | `#IE`  | `#Edge` | `#WebKit` | `#Firefox` | `#Chromium` |
 |---------------------|--------|--------|----------|-----------|------------|
 | "IE"                | true   |        |          |           |            |
 | "Edge"              |        | true   |          |           |            |
