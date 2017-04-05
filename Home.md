@@ -33,6 +33,7 @@ ua.IE               // -> false
 ua.Edge             // -> false
 ua.WebKit           // -> true
 ua.Firefox          // -> false
+ua.Chrome           // -> false  (**v0.1.4**)
 ua.Chromium         // -> false
 // --- iOS devices short-hand properties ---
 ua.iPod             // -> false
@@ -64,6 +65,7 @@ UserAgent.js を使うと、通常では難しい iOS デバイスの特定が J
 | iPad Pro          | :o:       |
 | iPad Air 2        | :o:       |
 | iPad Air          | :o:       |
+| iPad 5            | :o:       |
 | iPad 4            | :o:       |
 | iPad 3            | :o:       |
 | iPad 2            | :o:       |
@@ -79,8 +81,9 @@ UserAgent.js を使うと、通常では難しい iOS デバイスの特定が J
 
 拡大表示/互換表示がONになっている端末では、1サイズ下の端末として検出される場合があります。
 
-| iOS Device        | 拡大表示/互換表示中        |
-|-------------------|----------------------------|
+| iOS Device        | 拡大表示/互換表示中       |
+|-------------------|-------------------------|
+| iPhone 7 Plus     | iPhone 7  として検出します |
 | iPhone 6s Plus    | iPhone 6s として検出します |
 | iPhone 6s         | iPhone SE として検出します |
 | iPhone 6 Plus     | iPhone 6  として検出します |
