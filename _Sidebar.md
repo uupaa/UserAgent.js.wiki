@@ -1,4 +1,4 @@
-[Spec](Home)
+[Overview](Home)
 
 - [API Spec](UserAgent)
     - UserAgent
@@ -35,4 +35,5 @@
 - [WebView Examples](WebViewExamples)
 - [UserAgent Examples](UserAgentExamples)
 
+- [ChangeLog](ChangeLog)
 
