@@ -18,7 +18,7 @@
         - [FEATURE_PHONE](UserAgent#feature_phone)
         - [ES5](UserAgent#es5)
         - [ES6](UserAgent#es6)
-        - [ES2015](UserAgent#es2015)
+        - [ES2015](UserAgent#es6)
         - [iOS](UserAgent#ios)
         - [Mac](UserAgent#mac)
         - [macOS](UserAgent#mac)
