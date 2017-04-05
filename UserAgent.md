@@ -31,8 +31,8 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 | <a name="FEATURE_PHONE">[`UserAgent.FEATURE_PHONE`](#feature_phone)           | false       | is Feature Phone  |
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
-| <a name="Mac">[`UserAgent.Mac`](#macos)                                       | false       | is Mac OS X (alias) |
-| <a name="macOS">[`UserAgent.macOS`](#macos)                                   | false       | is macOS          |
+| <a name="Mac">[`UserAgent.Mac`](#mac)                                         | false       | is Mac OS X       |
+| <a name="macOS">[`UserAgent.macOS`](#mac)                                     | false       | is macOS (alias)  |
 | <a name="Android">[`UserAgent.Android`](#android)                             | false       | is Android        |
 | <a name="Windows">[`UserAgent.Windows`](#windows)                             | false       | is Windows        |
 | <hr>                                                                          | <hr>        | <hr>              |
@@ -76,6 +76,7 @@ ua.ES2015           // -> false
 // --- OS short-hand properties ---
 ua.iOS              // -> true
 ua.Mac              // -> false
+ua.macOS            // -> false
 ua.Android          // -> false
 ua.Windows          // -> false
 // --- Base browser ---
@@ -139,7 +140,7 @@ Feature Phone では常に "" を返します。
 以下は `UserAgent#BROWSER` と実際のブラウザの対応状況です。
 
 
-| `UserAgent.BROWSER` | Candidate                                     |
+| `UserAgent#BROWSER` | Candidate                                     |
 |---------------------|-----------------------------------------------|
 | "Chrome"            | **Chromium based browser or WebView**<br>- Chrome<br>- Chrome for Android<br>- Samsung Browser <br>- Amazon Silk browser (FireOS >= 5) |
 | "Firefox"           | **Gecko based browser**<br>- Firefox          |
@@ -294,13 +295,15 @@ ua.iOS // -> true
 ```
 
 ## Mac
+## macOS
 
-Mac OS X で true になります。
+Mac OS X で true になります。 `UserAgent#macOS` は `UserAgent#Mac` の alias になります。
 
 ```js
 var ua = new UserAgent();
 
-ua.Mac // -> true
+ua.Mac   // -> true
+ua.macOS // -> true
 ```
 
 ## Android
