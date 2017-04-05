@@ -31,9 +31,17 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 | <a name="FEATURE_PHONE">[`UserAgent.FEATURE_PHONE`](#feature_phone)           | false       | is Feature Phone  |
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iOS">[`UserAgent.iOS`](#ios)                                         | true        | is iOS            |
-| <a name="Mac">[`UserAgent.Mac`](#mac)                                         | false       | is Mac OS X       |
+| <a name="Mac">[`UserAgent.Mac`](#macos)                                       | false       | is Mac OS X (alias) |
+| <a name="macOS">[`UserAgent.macOS`](#macos)                                   | false       | is macOS          |
 | <a name="Android">[`UserAgent.Android`](#android)                             | false       | is Android        |
 | <a name="Windows">[`UserAgent.Windows`](#windows)                             | false       | is Windows        |
+| <hr>                                                                          | <hr>        | <hr>              |
+| <a name="IE">[`UserAgent.IE`](#ie)                                            | false       | is IE             |
+| <a name="Edge">[`UserAgent.Edge`](#edge)                                      | false       | is Edge           |
+| <a name="WebKit">[`UserAgent.WebKit`](#webkit)                                | true        | is WebKit         |
+| <a name="Firefox">[`UserAgent.Firefox`](#firefox)                             | false       | is Firefox        |
+| <a name="Chrome">[`UserAgent.Chrome`](#chromium)                              | false       | is Chromium based Browser (alias) |
+| <a name="Chromium">[`UserAgent.Chromium`](#chromium)                          | false       | is Chromium based Browser |
 | <hr>                                                                          | <hr>        | <hr>              |
 | <a name="iPod">[`UserAgent.iPod`](#ipod)                                      | false       | is iPod           |
 | <a name="iPad">[`UserAgent.iPad`](#ipad)                                      | false       | is iPad           |
@@ -70,6 +78,13 @@ ua.iOS              // -> true
 ua.Mac              // -> false
 ua.Android          // -> false
 ua.Windows          // -> false
+// --- Base browser ---
+ua.IE               // -> false
+ua.Edge             // -> false
+ua.WebKit           // -> true
+ua.Firefox          // -> false
+ua.Chrome           // -> false
+ua.Chromium         // -> false
 // --- iOS devices short-hand properties ---
 ua.iPod             // -> false
 ua.iPad             // -> false
@@ -87,7 +102,7 @@ Feature Phone では常に "" を返します。
 ## OS_VERSION
 
 Android, iOS, Windows, Mac の OSバージョン番号を SemVer format(`Major.Minor.Patch`)で返します。
-それ以外のOSや未知のOSの場合は `"0.0.0"` を返します。
+それ以外のOSや、未知のOSの場合は `"0.0.0"` を返します。
 
 Feature Phone では常に "" を返します。
 
@@ -234,6 +249,8 @@ iOS デバイスも可能な限り判別を行っていますが、一部判別�
 - iPad 1 と iPad mini は `"iPad 2"` になります
 - iPad mini 3 と iPad Air は `"iPad mini 2"` になります
 
+新発売された iOS デバイスで UserAgent.js の対応が完了していない物については `"iPhone x"`, `"iPad x"`, `"iPod x"` を返す場合があります。
+
 ## TOUCH_3D
 
 3D Touch が利用可能なデバイスで true になります。
@@ -306,6 +323,30 @@ var ua = new UserAgent();
 
 ua.Windows // -> true
 ```
+
+## IE
+## Edge
+## WebKit
+## Firefox
+## Chrome
+## Chromium
+
+該当するブラウザで true になります。デフォルトは false です。
+
+以下は `UserAgent#BROWSER` と `UserAgent#IE`, `UserAgent#Edge`, `UserAgent#WebKit`, `UserAgent#Firefox`, `UserAgent#Chromium` の対応状況です。 `UserAgent#Chrome` は `UserAgent#Chromium` の alias です。
+
+| `BROWSER`           | `IE`   | `Edge` | `WebKit` | `Firefox` | `Chromium` |
+|---------------------|--------|--------|----------|-----------|------------|
+| "IE"                | true   |        |          |           |            |
+| "Edge"              |        | true   |          |           |            |
+| "Safari"            |        |        | true     |           |            |
+| "AOSP"              |        |        | true     |           |            |
+| "WebKit"            |        |        | true     |           |            |
+| "Chrome for iOS"    |        |        | true     |           |            |
+| "Firefox"           |        |        |          | true      |            |
+| "Chrome"            |        |        |          |           | true       |
+| ""                  |        |        |          |           |            |
+
 
 ## ES5
 
