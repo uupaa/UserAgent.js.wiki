@@ -7,6 +7,7 @@
 - add **UserAgent.DISABLE_CACHE** property
 - add **Safari**, **Silk**, **Kindle** properties
 - remove **BROWSER_ENGINE** property
+- add **has()**, and remove **set()** method
 
 # Version 0.1.4
 
