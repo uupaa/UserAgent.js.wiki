@@ -151,15 +151,15 @@ ua.MOBILE // -> false
 
 | **BROWSER**       | **BASE_BROWSERS**      | **BROWSER_ENGINE** | Browser Candidates                                              |
 |-------------------|------------------------|--------------------|-----------------------------------------------------------------|
-| "Chrome"          | "Chromium"             | "Blink"            | - Chromium based browser or WebView<br>- Chrome<br>- Chrome for Android<br>- Samsung Browser |
+| "Chrome"          | "Chromium"             | "Blink"            | - Chrome<br>- Android System WebView<br>- Chromium based Browser<br>- Chrome for Android<br>- Samsung Browser |
 | "Firefox"         | "Firefox"              | "Gecko"            | - Firefox                                                       |
 | "IE"              | "IE"                   | "Trident"          | - Internet Explorer (IE 6/7/8/9/10/11)                          |
 | "Edge"            | "Edge"                 | "EdgeHTML"         | - Microsoft Edge                                                |
 | "AOSP"            | "WebKit"               | "WebKit"           | - AOSP browser (Android 2.x - 4.3)                              |
 | "Safari"          | "WebKit"               | "WebKit"           | - Mac Safari<br>- Mobile Safari                                 |
-| "WebKit"          | "WebKit"               | "WebKit"           | - WebKit based browser** (exclude Safari and AOSP)              |
+| "WebKit"          | "WebKit"               | "WebKit"           | - WebKit based browser (exclude Safari and AOSP)                |
 | "Chrome for iOS"  | "WebKit"               | "WebKit"           | - Chrome for iOS (UIWebKit / WKWebKit based)                    |
-| "Silk"            | "WebKit" or<br>"Chromium" | "WebKit" or<br> "Blink" | - Amazon Silk browser (WebKit or Chromium based)                |
+| "Silk"            | "WebKit" or<br>"Chromium" | "WebKit" or<br> "Blink" | - Amazon Silk browser (WebKit or Chromium based)        |
 | ""                | ""                     | ""                 | Unknown browser                                                 |
 
 Feature Phone では、これらは常に "" になります。
