@@ -18,11 +18,9 @@
         - [CARRIER](UserAgent#carrier)
         - [FEATURE_PHONE](UserAgent#feature_phone)
         - [ES5](UserAgent#es5)
-        - [ES6](UserAgent#es6)
-        - [ES2015](UserAgent#es6)
+        - [ES6](UserAgent#es6), [ES2015](UserAgent#es6)
         - [iOS](UserAgent#ios)
-        - [Mac](UserAgent#mac)
-        - [macOS](UserAgent#mac)
+        - [macOS](UserAgent#mac), [Mac](UserAgent#mac)
         - [Android](UserAgent#android)
         - [Windows](UserAgent#windows)
         - [IE](UserAgent#ie)
@@ -44,6 +42,3 @@
 - [UserAgent Examples](UserAgentExamples)
 
 - [ChangeLog](ChangeLog)
-
-
-
