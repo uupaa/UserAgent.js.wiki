@@ -50,13 +50,13 @@ ua.FEATURE_PHONE    // -> false
 ua.ES5              // -> true
 ua.ES6              // -> false
 ua.ES2015           // -> false
-// --- OS short-hand properties ---
+// --- OS ---
 ua.iOS              // -> true
 ua.Mac              // -> false
 ua.macOS            // -> false
 ua.Android          // -> false
 ua.Windows          // -> false
-// --- Base browser ---
+// --- Browser ---
 ua.IE               // -> false
 ua.Edge             // -> false
 ua.Firefox          // -> false
@@ -66,7 +66,7 @@ ua.Silk             // -> false
 ua.AOSP             // -> false
 ua.WebKit           // -> true
 ua.Chromium         // -> false
-// --- iOS devices short-hand properties ---
+// --- Device ---
 ua.iPod             // -> false
 ua.iPad             // -> false
 ua.iPhone           // -> true
