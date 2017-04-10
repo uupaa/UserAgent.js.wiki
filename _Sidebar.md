@@ -1,8 +1,8 @@
 [Overview](Home)
 
 - [API Spec](UserAgent)
-    - [new UserAgent](UserAgent#new-useragent)
-    - [UserAgent.parse](UserAgent#parse)
+    - [new UserAgent()](UserAgent#new-useragent)
+    - [UserAgent.parse()](UserAgent#useragentparse)
         - [OS](UserAgent#os)
         - [OS_VERSION](UserAgent#os_version)
         - [PC](UserAgent#pc)
@@ -38,6 +38,8 @@
         - [iPad](UserAgent#ipad)
         - [iPhone](UserAgent#iphone)
         - [Kindle](UserAgent#kindle)
+        - [has()](UserAgent#has)
+        - [get()](UserAgent#get)
 - [WebView Examples](WebViewExamples)
 - [UserAgent Examples](UserAgentExamples)
 
