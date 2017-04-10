@@ -1,7 +1,8 @@
 [Overview](Home)
 
 - [API Spec](UserAgent)
-    - UserAgent
+    - [new UserAgent](UserAgent#new-useragent)
+    - [UserAgent.parse](UserAgent#parse)
         - [OS](UserAgent#os)
         - [OS_VERSION](UserAgent#os_version)
         - [PC](UserAgent#pc)
@@ -41,5 +42,6 @@
 - [UserAgent Examples](UserAgentExamples)
 
 - [ChangeLog](ChangeLog)
+
 
 
