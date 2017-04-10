@@ -85,6 +85,11 @@ new UserAgent(**userAgent**:String = navigator.userAgent, **options**:Object = {
 - **UserAgent.DISABLE_CACHE** が true の場合
     - UserAgent.parse() を実行し、その結果を返します(キャッシュは行いません)
 
+```js
+var ua = new UserAgent();
+```
+
+
 ## OS
 
 OS名です。
