@@ -2,10 +2,11 @@
 
 2017/04/10
 
-- add UserAgent.parse()
+- add **UserAgent.parse()**
 - `new UserAgent()` now caches results and returns cached. On the other hand, UserAgent.parse() does not cache parse results. 
-- add UserAgent.DISABLE_CACHE
-- add Safari, Silk, Kindle properties
+- add **UserAgent.DISABLE_CACHE** property
+- add **Safari**, **Silk**, **Kindle** properties
+- remove **BROWSER_ENGINE** property
 
 # Version 0.1.4
 
