@@ -14,17 +14,13 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 
 ## UserAgent.DISABLE_CACHE
 
-**UserAgent.DISABLE_CACHE:Boolean = false** は **new UserAgent(...)** の動作を切り替えます。デフォルトは false (キャッシュ有効)です。
-
-一般的なユースケースにおいては new UserAgent() で毎回判別を行うのは無駄です。一度判別した結果を参照し続けるほうが低コストと考えられるため、デフォルトではキャッシュが有効になっています。
-
-キャッシュが不要な場合は true を設定します。
+**UserAgent.DISABLE_CACHE:Boolean = false** は **new UserAgent(...)** の動作を切り替えます。デフォルトは false (キャッシュ有効)です。キャッシュが不要な場合は true を設定します。
 
 ## UserAgent.parse
 
 UserAgent.parse(**userAgent**:String = navigator.userAgent, **options**:Object = {}) はUserAgentをパースし、環境の判別を行い、その結果を Object で返します。
 
-- **userAgent** が与えられた場合はその値を解析します。Browser, NW.js, Electron で userAgent の値が省略された場合は navigator.userAgent の値を解析します
+- **userAgent** が与えられた場合は与えられた文字列を解析します。デフォルト値は navigator.userAgent です。navigator が存在しない環境では "" になります。
 
 - **options** には { **FULL_SCREEN**:Boolean, **FILE_SYSTEM**:Boolean, **DISPLAY_DPR**:Number, **DISPLAY_LONG**:Integer, **DISPLAY_SHORT**:Integer } を指定できます。**options** はユニットテスト用です
 
@@ -43,7 +39,6 @@ ua.PC               // -> false
 ua.MOBILE           // -> true
 ua.BROWSER          // -> "Safari"
 ua.BASE_BROWSER     // -> "WebKit"
-ua.BROWSER_ENGINE   // -> "WebKit"
 ua.BROWSER_VERSION  // -> "8.0.0"
 ua.USER_AGENT       // -> "Mozilla/5.0 (iPhone; CPU iPhone OS 8_1 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) Version/8.0 Mobile/12B411 Safari/600.1.4"
 ua.LANGUAGE         // -> "ja"
@@ -139,28 +134,25 @@ ua.MOBILE // -> false
 
 ## BROWSER
 ## BASE_BROWSER
-## BROWSER_ENGINE
 
 **BROWSER** はブラウザ名です。判別出来ない場合は空文字列 `""` になります。
 
 **BASE_BROWSER** はベースとなるブラウザ名です。`"Chromium"`, `"Firefox"`, `"IE"`, `"Edge"`, `"WebKit"` または `""` のいずれかになります。
 
-**BROWSER_ENGINE** は **BASE_BROWSER** を元に判定するブラウザエンジン名です。 `"Blink"`, `"Gecko"`, `"Trident"`, `"EdgeHTML"`, `"WebKit"` または `""` の何れかになります。
-
 以下は BROWSER, BASE_BROWSER と実際のブラウザの対応状況です。
 
-| **BROWSER**       | **BASE_BROWSERS**      | **BROWSER_ENGINE** | Browser Candidates                                              |
-|-------------------|------------------------|--------------------|-----------------------------------------------------------------|
-| "Chrome"          | "Chromium"             | "Blink"            | - Chrome<br>- Android System WebView<br>- Chromium based Browser<br>- Chrome for Android<br>- Samsung Browser |
-| "Firefox"         | "Firefox"              | "Gecko"            | - Firefox                                                       |
-| "IE"              | "IE"                   | "Trident"          | - Internet Explorer (IE 6/7/8/9/10/11)                          |
-| "Edge"            | "Edge"                 | "EdgeHTML"         | - Microsoft Edge                                                |
-| "AOSP"            | "WebKit"               | "WebKit"           | - AOSP browser (Android 2.x - 4.3)                              |
-| "Safari"          | "WebKit"               | "WebKit"           | - Mac Safari<br>- Mobile Safari                                 |
-| "WebKit"          | "WebKit"               | "WebKit"           | - WebKit based browser (exclude Safari and AOSP)                |
-| "Chrome for iOS"  | "WebKit"               | "WebKit"           | - Chrome for iOS (UIWebKit / WKWebKit based)                    |
-| "Silk"            | "WebKit" or<br>"Chromium" | "WebKit" or<br> "Blink" | - Amazon Silk browser (WebKit or Chromium based)        |
-| ""                | ""                     | ""                 | Unknown browser                                                 |
+| **BROWSER**       | **BASE_BROWSERS**      | Browser Candidates                                              |
+|-------------------|------------------------|-----------------------------------------------------------------|
+| "Chrome"          | "Chromium"             | - Chrome<br>- Android System WebView<br>- Chromium based Browser<br>- Chrome for Android<br>- Samsung Browser |
+| "Firefox"         | "Firefox"              | - Firefox                                                       |
+| "IE"              | "IE"                   | - Internet Explorer (IE 6/7/8/9/10/11)                          |
+| "Edge"            | "Edge"                 | - Microsoft Edge                                                |
+| "AOSP"            | "WebKit"               | - AOSP browser (Android 2.x - 4.3)                              |
+| "Safari"          | "WebKit"               | - Mac Safari<br>- Mobile Safari                                 |
+| "WebKit"          | "WebKit"               | - WebKit based browser (exclude Safari and AOSP)                |
+| "Chrome for iOS"  | "WebKit"               | - Chrome for iOS (UIWebKit / WKWebKit based)                    |
+| "Silk"            | "WebKit" or<br>"Chromium" | - Amazon Silk browser (WebKit or Chromium based)             |
+| ""                | ""                     | Unknown browser                                                 |
 
 Feature Phone では、これらは常に "" になります。
 
